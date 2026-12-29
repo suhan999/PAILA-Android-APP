@@ -9,6 +9,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:paila_app/app.dart';
+import 'package:paila_app/pages/cart_page.dart';
+import 'package:paila_app/pages/dashboard_page.dart';
+import 'package:paila_app/pages/profile_page.dart';
+import 'package:paila_app/pages/shop_page.dart';
 
 void main() {
   testWidgets('PAILA app loads successfully', (WidgetTester tester) async {
@@ -21,5 +25,30 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(MaterialApp), findsOneWidget);
+  });
+
+  testWidgets('Dashboard bottom navigation changes pages', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: DashboardPage()),
+    );
+
+    expect(find.text('Nike Air Max 90'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.store));
+    await tester.pump();
+
+    expect(find.byType(ShopPage), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.shopping_cart));
+    await tester.pump();
+
+    expect(find.byType(CartPage), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.person));
+    await tester.pump();
+
+    expect(find.byType(ProfilePage), findsOneWidget);
   });
 }
