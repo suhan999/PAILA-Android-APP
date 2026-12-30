@@ -34,6 +34,7 @@ void main() {
       const MaterialApp(home: DashboardPage()),
     );
 
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
     expect(find.text('Nike Air Max 90'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.store));
